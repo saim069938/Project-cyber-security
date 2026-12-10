@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View the basic device signals collected by this browser.">
+    <title>Device Snapshot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/collector.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <p class="eyebrow">Browser overview</p>
+        <h1>Your device snapshot</h1>
+        <p class="subtitle">A summary of basic browser signals for this visit.</p>
+      </header>
+
+      <section class="comparison-controls" aria-labelledby="comparison-code-heading">
+        <h2 id="comparison-code-heading">Private comparison code</h2>
+        <p>Up to 25 recent snapshots, including IP address and device signals, are stored on this server. Use the same code in another browser to share this history; treat it as private.</p>
+        <div class="code-entry">
+          <label class="visually-hidden" for="comparison-code">Comparison code</label>
+          <input id="comparison-code" type="text" autocomplete="off" maxlength="128">
+          <button id="use-code" type="button">Use code</button>
+          <button id="copy-code" class="button-secondary" type="button">Copy code</button>
+        </div>
+        <p id="code-status" class="control-status" aria-live="polite"></p>
+      </section>
+
+      <section id="anomaly-notice" class="anomaly-notice" aria-live="polite" hidden>
+        <h2>Potential device mismatch</h2>
+        <ul id="anomaly-list"></ul>
+        <p>These browser signals are heuristic and do not prove spoofing.</p>
+      </section>
+
+      <section id="dashboard-card" class="dashboard-card" aria-live="polite" aria-busy="true">
+        <p class="loading-message">Collecting device information…</p>
+      </section>
+
+      <section class="comparison-panel" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Compare visits</h2>
+        <div class="visit-selectors">
+          <label for="visit-a">Visit A
+            <select id="visit-a"></select>
+          </label>
+          <label for="visit-b">Visit B
+            <select id="visit-b"></select>
+          </label>
+          <button id="compare-visits" type="button" disabled>Compare</button>
+        </div>
+        <div id="comparison-results" aria-live="polite">
+          <p class="comparison-empty">A second visit is needed to compare snapshots.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
