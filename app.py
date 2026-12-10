@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request  # pyright: ignore[reportMissingImports]
 
 app = Flask(__name__)
 MAX_VISITS = 25
