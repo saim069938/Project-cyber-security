@@ -117,7 +117,7 @@ def get_visits(key):
 
 
 def read_payload():
-    payload = request.get_json()
+    payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return None, (jsonify({"error": "A JSON object is required."}), 400)
 

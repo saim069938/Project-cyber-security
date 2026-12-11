@@ -12,7 +12,6 @@
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background:
@@ -293,6 +292,11 @@ button.button-secondary:hover:not(:disabled) {
   border-bottom: 1px solid #edf0f5;
   overflow-wrap: anywhere;
   vertical-align: top;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  white-space: nowrap;
 }
 
 .comparison-table th {

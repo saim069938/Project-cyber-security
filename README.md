@@ -39,3 +39,19 @@ Visit records include the IP address, User-Agent, and collected browser signals.
 ## Interpreting mismatch flags
 
 Flags such as a mobile User-Agent paired with a desktop platform or WebGL renderer are heuristic indicators of a possible mismatch. They are not definitive proof of spoofing, and browser behavior or hardware can produce legitimate differences.
+
+## Security & Privacy Design
+
+- Each browser generates a random 32-character hexadecimal comparison code with `crypto.getRandomValues` and keeps it in `localStorage`. The server stores and queries only its SHA-256 digest; the latest 25 visits are retained per code. Anyone who knows a code can access its history, so share it only with trusted browsers.
+- SQLite queries use parameterized `?` placeholders. The server validates comparison codes against `[A-Za-z0-9_-]{12,128}` and fingerprint hashes as 64 hexadecimal characters. Client-rendered values are inserted with `document.createElement` and `textContent`, not `innerHTML`.
+- Mismatch checks compare User-Agent, platform, and WebGL renderer signals. These are heuristic indicators, not proof of spoofing.
+
+### Demo test results
+
+| Scenario | Result |
+| --- | --- |
+| Shared and separate comparison codes | Verified with independent Flask test-client requests: the same code retrieves shared history, while a different code has separate history. |
+| 25-visit retention limit | Verified with Flask test-client requests; only the newest 25 records remain for a code. |
+| User-Agent spoofing | Verified in the browser using a mobile User-Agent request-header override alongside desktop platform/WebGL signals. The mismatch notice appeared and the changed User-Agent row was highlighted. This was not a physical-device test or a DevTools device-toolbar test. |
+| Cross-browser / Incognito profile | Not independently tested in separate browser products or an Incognito window. A fresh browser profile has separate `localStorage` and creates a new code; entering the same code is required to share history. |
+| Narrow-screen comparison layout | Verified in the browser at a 320px viewport: field labels stay on one line and the table scrolls within its wrapper. |
